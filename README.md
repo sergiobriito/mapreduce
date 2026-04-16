@@ -31,38 +31,8 @@ Creates a reverse mapping from words to document locations.
 
 ## Task Flow
 
-```text
-       [ Input File ]
-              |
-              ▼
-      +----------------+
-      |     Leader     | (1. Split into Chunks)
-      +-------+--------+
-              |
-      ________▼_________________________________
-     /   (2. Assign Map Tasks)                  \
-    |                                            |
-    ▼                                            ▼
-+----------+                                +----------+
-| Worker A | (3. Map Phase)                 | Worker B |
-+----------+                                +----------+
-    |                                            |
-    +------> (4. Intermediate Files) <-----------+
-    |        [mr-X-Y] [mr-X-Y] [mr-X-Y]          |
-    |____________________________________________|
-              |
-      ________▼_________________________________
-     /   (5. Assign Reduce Tasks)               \
-    |                                            |
-    ▼                                            ▼
-+----------+                                +----------+
-| Worker A | (6. Reduce Phase)              | Worker B |
-+----------+                                +----------+
-    |                                            |
-    ▼                                            ▼
- [ Out-0 ]                                    [ Out-1 ]
-          (7. Final Output Aggregation)
-```
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/ad3dbe5e-4890-474b-b96d-0aeaf7ad23eb" />
+
 
 1.  **Initialization**: Leader creates chunks from the input file.
 2.  **Map Phase**: Leader assigns map tasks to available workers.
